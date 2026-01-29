@@ -13,6 +13,7 @@
 	"require": {
 		"php": "8.4 - 8.6",
 		"mcp/sdk": "^0.10",
+		"nette/command-line": "^2.0",
 		"nette/bootstrap": "^3.2.6",
 		"nette/di": "^3.2.7",
 		"nette/schema": "^1.3.6",
@@ -30,6 +31,9 @@
 			"Nette\\McpInspector\\": "src"
 		}
 	},
+	"bin": [
+		"bin/mcp-inspector"
+	],
 	"scripts": {
 		"phpstan": "phpstan analyse",
 		"tester": "tester tests -s"
