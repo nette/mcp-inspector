@@ -130,6 +130,8 @@ final class Server
 		if ($this->server === null) {
 			$builder = McpServer::builder()
 				->setServerInfo('Nette MCP Inspector', self::resolveVersion())
+				// a stdio session lasts as long as the process, the idle run loop would expire it after an hour
+				->setSession(new InMemorySessionStore(ttl: PHP_INT_MAX))
 				->setInstructions($this->getInstructions())
 				->setRegistry($this->registry)
 				->setReferenceHandler($this->handler);
